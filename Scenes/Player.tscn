@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dv2b2m61in74a"]
+
+[ext_resource type="Script" uid="uid://x62oyo5x333y" path="res://Scripts/Player.gd" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://dv4s446iq615p" path="res://Assets/Sprites/Player/Player.png" id="1_rpqav"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oyj8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rpqav")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rpqav"]
+height = 54.0
+
+[node name="Player" type="CharacterBody2D" unique_id=2187597]
+script = ExtResource("1_kyqiw")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=711843599]
+sprite_frames = SubResource("SpriteFrames_oyj8s")
+animation = &"Normal"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=572858898]
+shape = SubResource("CapsuleShape2D_rpqav")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1837919494]
+zoom = Vector2(5, 5)
+drag_horizontal_enabled = true
