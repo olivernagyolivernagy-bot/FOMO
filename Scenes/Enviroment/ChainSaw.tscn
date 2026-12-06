@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://vq4b1egvqqju"]
+
+[ext_resource type="Texture2D" uid="uid://b56a08c6loamw" path="res://Assets/Sprites/Map/ChainSaw.png" id="1_fmvxe"]
+[ext_resource type="Script" uid="uid://dy6afx0ls7nir" path="res://Scripts/ChainSaw.gd" id="1_j13hd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdvir"]
+atlas = ExtResource("1_fmvxe")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7j6hf"]
+atlas = ExtResource("1_fmvxe")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dgdw3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdvir")
+}],
+"loop": 1,
+"name": &"Off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdvir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7j6hf")
+}],
+"loop": 1,
+"name": &"On",
+"speed": 15.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fmvxe"]
+radius = 8.0
+height = 38.0
+
+[node name="ChainSaw" type="Area2D" unique_id=1961994938]
+script = ExtResource("1_j13hd")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2053835997]
+sprite_frames = SubResource("SpriteFrames_dgdw3")
+animation = &"On"
+frame_progress = 0.5456255
+
+[node name="DamageCollision" type="CollisionShape2D" parent="." unique_id=1229373716]
+shape = SubResource("CapsuleShape2D_fmvxe")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

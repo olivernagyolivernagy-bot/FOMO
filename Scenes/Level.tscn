@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dv2b2m61in74a" path="res://Scenes/Player.tscn" id="1_0ba56"]
 [ext_resource type="Texture2D" uid="uid://6cmebb7flhxb" path="res://icon.svg" id="2_vsvp5"]
+[ext_resource type="PackedScene" uid="uid://vq4b1egvqqju" path="res://Scenes/Enviroment/ChainSaw.tscn" id="3_8rbpu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8rbpu"]
+size = Vector2(401.41254, 24.761078)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vsvp5"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
@@ -31,7 +35,30 @@ position = Vector2(-3, 0)
 
 [node name="Map" type="Node2D" parent="." unique_id=2047048104]
 
+[node name="ChainSaw2" parent="Map" unique_id=206134658 instance=ExtResource("3_8rbpu")]
+position = Vector2(162, -125)
+
+[node name="ChainSaw" parent="Map" unique_id=1961994938 instance=ExtResource("3_8rbpu")]
+position = Vector2(89, -125)
+
 [node name="TestMap" type="StaticBody2D" parent="Map" unique_id=266301505]
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Map/TestMap" unique_id=894737639]
+position = Vector2(703, -45.999996)
+rotation = -1.5080768
+scale = Vector2(1.470739, -1.3046992)
+shape = SubResource("RectangleShape2D_8rbpu")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Map/TestMap" unique_id=1172425697]
+position = Vector2(556.0693, -27.368538)
+rotation = -0.6667234
+shape = SubResource("RectangleShape2D_8rbpu")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Map/TestMap" unique_id=1671187152]
+position = Vector2(-145.00012, 296)
+rotation = -1.3334467
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_8rbpu")
 
 [node name="Icon6" type="Sprite2D" parent="Map/TestMap" unique_id=899540709]
 z_index = 1
@@ -117,9 +144,9 @@ texture = ExtResource("2_vsvp5")
 
 [node name="Icon9" type="Sprite2D" parent="Map/TestMap" unique_id=79431759]
 z_index = -1
-position = Vector2(456, 108)
-rotation = 0.97561973
-scale = Vector2(0.1875, 2.0768077)
+position = Vector2(491, 24.000023)
+rotation = 0.92317647
+scale = Vector2(0.1875, 4.4580264)
 texture = ExtResource("2_vsvp5")
 
 [node name="Icon10" type="Sprite2D" parent="Map/TestMap" unique_id=984342222]
@@ -127,6 +154,12 @@ z_index = -1
 position = Vector2(255.9834, 4.542946)
 rotation = -0.3917305
 scale = Vector2(0.1640625, 3.2723207)
+texture = ExtResource("2_vsvp5")
+
+[node name="Icon11" type="Sprite2D" parent="Map/TestMap" unique_id=1913039956]
+position = Vector2(-90.99999, 74)
+rotation = 0.21805154
+scale = Vector2(0.24585567, 4.408053)
 texture = ExtResource("2_vsvp5")
 
 [node name="Background" type="ColorRect" parent="Map" unique_id=973432958]
@@ -137,3 +170,5 @@ offset_right = 8227.0
 offset_bottom = 3252.0
 color = Color(0.40784314, 0.65882355, 0.8666667, 1)
 metadata/_edit_lock_ = true
+
+[connection signal="area_entered" from="Map/ChainSaw" to="Player" method="_on_chain_saw_area_entered"]

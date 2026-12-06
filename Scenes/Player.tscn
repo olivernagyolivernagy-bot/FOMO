@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bijo3xj17io1" path="res://Assets/Sprites/Player/FallSheet.png" id="2_5ixxa"]
 [ext_resource type="Texture2D" uid="uid://c5ncaaf5trg2g" path="res://Assets/Sprites/Player/IdleSheete.png" id="2_gntrk"]
 [ext_resource type="Texture2D" uid="uid://cqeirgetdvsxf" path="res://Assets/Sprites/Player/RunSheet.png" id="2_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://b1bevju8y1p4w" path="res://Assets/Sprites/Player/Dead.png" id="2_nn08x"]
 [ext_resource type="Texture2D" uid="uid://wajikfougq78" path="res://Assets/Sprites/Player/JumpSheet.png" id="3_dewec"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_52ee3"]
@@ -32,6 +33,14 @@ region = Rect2(32, 0, 32, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oyj8s"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nn08x")
+}],
+"loop": 1,
+"name": &"Dead",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_52ee3")
@@ -82,8 +91,7 @@ script = ExtResource("1_kyqiw")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=711843599]
 sprite_frames = SubResource("SpriteFrames_oyj8s")
-animation = &"Fall"
-frame_progress = 0.98541224
+animation = &"Dead"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=572858898]
 shape = SubResource("CapsuleShape2D_rpqav")
@@ -98,3 +106,12 @@ drag_bottom_margin = 0.1
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1977297907]
 wait_time = 0.2
 one_shot = true
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1288154774]
+z_index = 1000
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0, 0, 0, 0)
+metadata/_edit_lock_ = true

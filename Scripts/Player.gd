@@ -6,10 +6,13 @@ extends CharacterBody2D
 @export var Gravity := 700
 @export var FallGravity := 1650
 @export var JumpStrength := 325
+@export var FadeTime := 1
 
 @onready var CoyoteTimer = $CoyoteTime
 @onready var Sprite = $Sprite
-
+@onready var Fade = $FadeRect
+	
+var Dead = false
 
 func JumpGravity():
 	if velocity.y < 0:
@@ -22,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += JumpGravity() * delta
 		
-	if InputDirection != 0:
+	if InputDirection != 0 and !Dead:
 		velocity.x = move_toward(velocity.x, InputDirection * Speed, Acceleration * delta)
 	elif InputDirection == 0:
 		velocity.x = move_toward(velocity.x, 0, Friction * delta)
@@ -35,6 +38,8 @@ func _physics_process(delta: float) -> void:
 	
 	var WasOnFloor = is_on_floor()
 	
+	
+	
 	Animations(InputDirection)
 	move_and_slide()
 	
@@ -42,18 +47,30 @@ func _physics_process(delta: float) -> void:
 		CoyoteTimer.start()
 
 func Animations(InputDirection):
+	
 	if InputDirection < 0:
 		Sprite.flip_h = true
 	elif InputDirection > 0:
 		Sprite.flip_h = false
 	
-	if is_on_floor() and InputDirection == 0:
+	if is_on_floor() and InputDirection == 0 and !Dead:
 		Sprite.play("Idle")
-	elif is_on_floor() and InputDirection != 0:
+	elif is_on_floor() and InputDirection != 0 and !Dead:
 		Sprite.play("Run")
-	elif not is_on_floor() and velocity.y < 0:
+	elif not is_on_floor() and velocity.y < 0 and !Dead:
 		Sprite.play("Jump")
-	elif not is_on_floor() and velocity.y > 0:
+	elif not is_on_floor() and velocity.y > 0 and !Dead:
 		Sprite.play("Fall")
-		
+	elif Dead:
+		Sprite.play("Dead")
+
+func  Die():
+	velocity = Vector2.ZERO
+	Dead = true
+	var FadeTweenOut = create_tween()
+	FadeTweenOut.tween_property(Fade, "color", Color(0.0, 0.0, 0.0, 1.0), FadeTime)
+	FadeTweenOut.play()
+	await FadeTweenOut.finished
+	await get_tree().create_timer(FadeTime).timeout
+	get_tree().reload_current_scene()
 	
