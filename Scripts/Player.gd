@@ -27,8 +27,12 @@ func _physics_process(delta: float) -> void:
 		
 	if InputDirection != 0 and !Dead:
 		velocity.x = move_toward(velocity.x, InputDirection * Speed, Acceleration * delta)
-	elif InputDirection == 0:
+	elif InputDirection == 0 and !Dead:
 		velocity.x = move_toward(velocity.x, 0, Friction * delta)
+	elif Dead:
+		InputDirection = 0
+		velocity.x = move_toward(velocity.x, 0, Friction/2 * delta)
+
 			
 	if Input.is_action_just_released("Up") and velocity.y < 0:
 		velocity.y = -JumpStrength / 4
@@ -48,9 +52,9 @@ func _physics_process(delta: float) -> void:
 
 func Animations(InputDirection):
 	
-	if InputDirection < 0:
+	if InputDirection < 0 and !Dead:
 		Sprite.flip_h = true
-	elif InputDirection > 0:
+	elif InputDirection > 0 and !Dead:
 		Sprite.flip_h = false
 	
 	if is_on_floor() and InputDirection == 0 and !Dead:
@@ -65,7 +69,6 @@ func Animations(InputDirection):
 		Sprite.play("Dead")
 
 func  Die():
-	velocity = Vector2.ZERO
 	Dead = true
 	var FadeTweenOut = create_tween()
 	FadeTweenOut.tween_property(Fade, "color", Color(0.0, 0.0, 0.0, 1.0), FadeTime)

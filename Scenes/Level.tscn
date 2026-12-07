@@ -3,9 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://dv2b2m61in74a" path="res://Scenes/Player.tscn" id="1_0ba56"]
 [ext_resource type="Texture2D" uid="uid://6cmebb7flhxb" path="res://icon.svg" id="2_vsvp5"]
 [ext_resource type="PackedScene" uid="uid://vq4b1egvqqju" path="res://Scenes/Enviroment/ChainSaw.tscn" id="3_8rbpu"]
+[ext_resource type="Script" uid="uid://bqk4scg6vp5kx" path="res://Scripts/KillArea.gd" id="4_fuudy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8rbpu"]
 size = Vector2(401.41254, 24.761078)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rrr5"]
+size = Vector2(162.51811, 29.892536)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vsvp5"]
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
@@ -27,6 +31,9 @@ size = Vector2(41.125, 176.125)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vsvp5"]
 size = Vector2(156.25, 71.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nl7kr"]
+size = Vector2(4617.7544, 176.5635)
 
 [node name="Level" type="Node2D" unique_id=1767276146]
 
@@ -55,10 +62,10 @@ rotation = -0.6667234
 shape = SubResource("RectangleShape2D_8rbpu")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="Map/TestMap" unique_id=1671187152]
-position = Vector2(-145.00012, 296)
+position = Vector2(-114.42102, 180.50482)
 rotation = -1.3334467
 scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("RectangleShape2D_8rbpu")
+shape = SubResource("RectangleShape2D_5rrr5")
 
 [node name="Icon6" type="Sprite2D" parent="Map/TestMap" unique_id=899540709]
 z_index = 1
@@ -171,4 +178,13 @@ offset_bottom = 3252.0
 color = Color(0.40784314, 0.65882355, 0.8666667, 1)
 metadata/_edit_lock_ = true
 
+[node name="Void" type="Area2D" parent="Map" unique_id=1946908580]
+script = ExtResource("4_fuudy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Void" unique_id=1812620613]
+position = Vector2(275, 1277.5641)
+scale = Vector2(1.2131437, -8.387191)
+shape = SubResource("RectangleShape2D_nl7kr")
+
 [connection signal="area_entered" from="Map/ChainSaw" to="Player" method="_on_chain_saw_area_entered"]
+[connection signal="body_entered" from="Map/Void" to="Map/Void" method="_on_body_entered"]

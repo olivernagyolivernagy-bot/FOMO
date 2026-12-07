@@ -1,7 +1,39 @@
 [gd_scene format=3 uid="uid://ti7eq5nsagxy"]
 
-[ext_resource type="Texture2D" uid="uid://bcs6ca2tsmawf" path="res://Assets/Sprites/UI/GOButton.png" id="1_tt5f1"]
-[ext_resource type="Texture2D" uid="uid://1bm43logbd7c" path="res://Assets/Sprites/UI/SliderBar.png" id="2_853f1"]
+[ext_resource type="Script" uid="uid://cnipe7pebc0iq" path="res://Scripts/PlayButton.gd" id="1_853f1"]
+[ext_resource type="Texture2D" uid="uid://go23mh3vholv" path="res://Assets/Sprites/UI/PlayButtonSheet.png" id="1_tt5f1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_853f1"]
+atlas = ExtResource("1_tt5f1")
+region = Rect2(80, 0, 80, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8saeu"]
+atlas = ExtResource("1_tt5f1")
+region = Rect2(0, 0, 80, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bnhvo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_853f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8saeu")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ghw46"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8saeu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_853f1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_df05h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8um5k"]
 
 [node name="MainMenu" type="Control" unique_id=1615041967]
 layout_mode = 3
@@ -11,18 +43,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=2123874338]
-layout_mode = 0
-offset_left = -32.0
-offset_top = 60.0
-offset_right = 32.0
-offset_bottom = 100.0
-texture_normal = ExtResource("1_tt5f1")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1190073201]
 zoom = Vector2(5, 5)
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=596190762]
+[node name="Background" type="ColorRect" parent="." unique_id=596190762]
 z_index = -100
 layout_mode = 1
 anchors_preset = -1
@@ -32,14 +56,26 @@ offset_left = -228.51999
 offset_top = -113.08
 offset_right = 264.0
 offset_bottom = 161.0
-color = Color(0.10747976, 0.10747973, 0.10747973, 1)
 metadata/_edit_lock_ = true
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1221994660]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="PlayButton" type="Node2D" parent="." unique_id=512547415]
+script = ExtResource("1_853f1")
 
-[node name="VolumeSlider" type="Sprite2D" parent="." unique_id=285310249]
-position = Vector2(-112, -8)
-texture = ExtResource("2_853f1")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayButton" unique_id=2002499255]
+sprite_frames = SubResource("SpriteFrames_bnhvo")
+animation = &"Normal"
+frame_progress = 0.7915967
+
+[node name="Button" type="Button" parent="PlayButton" unique_id=345027552]
+offset_left = -35.0
+offset_top = -14.0
+offset_right = -27.0
+offset_bottom = -6.0
+scale = Vector2(8.919998, 3.3600004)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ghw46")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8saeu")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_853f1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_df05h")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8um5k")
+
+[connection signal="pressed" from="PlayButton/Button" to="PlayButton" method="_on_button_pressed"]
