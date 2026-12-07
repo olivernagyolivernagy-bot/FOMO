@@ -15,7 +15,8 @@ extends CharacterBody2D
 @onready var JumpBufferTimer = $JumpBufferTime
 @onready var CollisionShape = $Collision
 @onready var CrouchCollisionShape = $CrouchCollision
-	
+
+var Climbing = false
 var Dead = false
 var Crouching = false
 
@@ -27,15 +28,23 @@ func JumpGravity():
 func _physics_process(delta: float) -> void:
 	var InputDirection = Input.get_axis("Left","Right")
 	
-	if Input.is_action_pressed("Down"):
+	if Input.is_action_pressed("Down") and is_on_floor():
 		Crouching = true
 		CollisionShape.disabled = true
 		CrouchCollisionShape.disabled = false
+		print("Crouching")
 	elif !Input.is_action_pressed("Down"):
 		Crouching = false
 		CollisionShape.disabled = false
 		CrouchCollisionShape.disabled = true
-		
+	
+	
+	if is_on_wall_only() and velocity.y > 0 and !Input.is_action_pressed("Down"):
+		velocity.y = 0
+		Climbing = true
+	else:
+		Climbing = false
+	
 	if not is_on_floor():
 		velocity.y += JumpGravity() * delta
 		
@@ -52,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Up") and !Dead:
 		JumpBufferTimer.start()
 	
-	if (is_on_floor() or !CoyoteTimer.is_stopped()) and !JumpBufferTimer.is_stopped():
+	if (is_on_floor() or !CoyoteTimer.is_stopped() or Climbing) and !JumpBufferTimer.is_stopped():
 		velocity.y = -JumpStrength
 	
 	if Input.is_action_just_released("Up") and velocity.y < 0:
@@ -73,18 +82,20 @@ func Animations(InputDirection):
 	elif InputDirection > 0 and !Dead:
 		Sprite.flip_h = false
 	
-	if is_on_floor() and InputDirection == 0 and !Dead and !Crouching:
+	if is_on_floor() and InputDirection == 0 and !Dead and !Crouching and !Climbing:
 		Sprite.play("Idle")
-	elif is_on_floor() and InputDirection != 0 and !Dead and !Crouching:
+	elif is_on_floor() and InputDirection != 0 and !Dead and !Crouching and !Climbing:
 		Sprite.play("Run")
-	elif not is_on_floor() and velocity.y < 0 and !Dead and !Crouching:
+	elif not is_on_floor() and velocity.y < 0 and !Dead:
 		Sprite.play("Jump")
-	elif not is_on_floor() and velocity.y > 0 and !Dead and !Crouching:
+	elif not is_on_floor() and velocity.y > 0 and !Dead and !Crouching and !Climbing:
 		Sprite.play("Fall")
-	elif Crouching and InputDirection == 0 and !Dead:
+	elif Crouching and InputDirection == 0 and !Dead and !Climbing:
 		Sprite.play("Crouch")
-	elif Crouching and InputDirection != 0 and !Dead:
+	elif Crouching and InputDirection != 0 and !Dead and !Climbing:
 		Sprite.play("CrouchWalk")
+	elif Climbing and !Dead:
+		Sprite.play("Climb")
 	elif Dead:
 		Sprite.play("Dead")
 		

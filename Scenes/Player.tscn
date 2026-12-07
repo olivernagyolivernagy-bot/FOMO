@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bflj6ovirq554" path="res://Assets/Sprites/Player/Crouch.png" id="2_bhhdu"]
 [ext_resource type="Texture2D" uid="uid://c5ncaaf5trg2g" path="res://Assets/Sprites/Player/IdleSheete.png" id="2_gntrk"]
 [ext_resource type="Texture2D" uid="uid://cqeirgetdvsxf" path="res://Assets/Sprites/Player/RunSheet.png" id="2_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://bnrger672m3qh" path="res://Assets/Sprites/Player/Climb.png" id="2_megsn"]
 [ext_resource type="Texture2D" uid="uid://b1bevju8y1p4w" path="res://Assets/Sprites/Player/Dead.png" id="2_nn08x"]
 [ext_resource type="Texture2D" uid="uid://wajikfougq78" path="res://Assets/Sprites/Player/JumpSheet.png" id="3_dewec"]
 [ext_resource type="Texture2D" uid="uid://b4deaxy8b85ws" path="res://Assets/Sprites/Player/CrouchWalkSheet.png" id="3_megsn"]
@@ -43,6 +44,14 @@ region = Rect2(32, 0, 32, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_oyj8s"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_megsn")
+}],
+"loop": 1,
+"name": &"Climb",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_bhhdu")
@@ -123,8 +132,7 @@ script = ExtResource("1_kyqiw")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=711843599]
 sprite_frames = SubResource("SpriteFrames_oyj8s")
-animation = &"CrouchWalk"
-frame_progress = 0.05485387
+animation = &"Climb"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=572858898]
 shape = SubResource("CapsuleShape2D_rpqav")

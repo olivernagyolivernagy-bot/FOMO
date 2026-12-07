@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://vq4b1egvqqju" path="res://Scenes/Enviroment/ChainSaw.tscn" id="3_8rbpu"]
 [ext_resource type="Script" uid="uid://bqk4scg6vp5kx" path="res://Scripts/KillArea.gd" id="4_fuudy"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_or7tv"]
+size = Vector2(440, 182.75)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8rbpu"]
 size = Vector2(401.41254, 24.761078)
 
@@ -15,10 +18,10 @@ size = Vector2(162.51811, 29.892536)
 load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oyj8s"]
-size = Vector2(271.5, 114)
+size = Vector2(271.5, 113)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ienac"]
-size = Vector2(463.125, 27.75)
+size = Vector2(1051.125, 27.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tj5wv"]
 size = Vector2(635.125, 135.25)
@@ -38,7 +41,7 @@ size = Vector2(4617.7544, 176.5635)
 [node name="Level" type="Node2D" unique_id=1767276146]
 
 [node name="Player" parent="." unique_id=2187597 instance=ExtResource("1_0ba56")]
-position = Vector2(-3, 0)
+position = Vector2(-3, 6)
 
 [node name="Map" type="Node2D" parent="." unique_id=2047048104]
 
@@ -49,6 +52,10 @@ position = Vector2(162, -125)
 position = Vector2(89, -125)
 
 [node name="TestMap" type="StaticBody2D" parent="Map" unique_id=266301505]
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Map/TestMap" unique_id=67012204]
+position = Vector2(-194, -231.625)
+shape = SubResource("RectangleShape2D_or7tv")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="Map/TestMap" unique_id=1172425697]
 position = Vector2(556.0693, -27.368538)
@@ -75,7 +82,7 @@ rotation = 0.23176944
 shape = SubResource("RectangleShape2D_oyj8s")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="Map/TestMap" unique_id=1863592475]
-position = Vector2(105.5625, -86.875)
+position = Vector2(-188.4375, -86.875)
 shape = SubResource("RectangleShape2D_ienac")
 
 [node name="Icon4" type="Sprite2D" parent="Map/TestMap" unique_id=781050896]
@@ -102,12 +109,12 @@ scale = Vector2(0.30189502, 1.9453126)
 texture = SubResource("CompressedTexture2D_vsvp5")
 
 [node name="Icon3" type="Sprite2D" parent="Map/TestMap" unique_id=1278248725]
-position = Vector2(105.69409, -88.583405)
-scale = Vector2(3.6152005, 0.22525935)
+position = Vector2(-187, -86.00001)
+scale = Vector2(8.156773, 0.22525935)
 texture = ExtResource("2_vsvp5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/TestMap" unique_id=2022992323]
-position = Vector2(6.25, 132)
+position = Vector2(6.25, 132.5)
 shape = SubResource("RectangleShape2D_oyj8s")
 
 [node name="Icon" type="Sprite2D" parent="Map/TestMap" unique_id=599655582]
@@ -163,13 +170,18 @@ rotation = 0.21805154
 scale = Vector2(0.24585567, 4.408053)
 texture = ExtResource("2_vsvp5")
 
+[node name="Icon12" type="Sprite2D" parent="Map/TestMap" unique_id=1173546047]
+position = Vector2(-193.49998, -231)
+scale = Vector2(3.4296877, 1.421875)
+texture = ExtResource("2_vsvp5")
+
 [node name="Background" type="ColorRect" parent="Map" unique_id=973432958]
 z_index = -10
 offset_left = -7706.0
 offset_top = -4056.0
 offset_right = 8227.0
 offset_bottom = 3252.0
-color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+color = Color(0.35245293, 0.6134838, 0.650778, 1)
 metadata/_edit_lock_ = true
 
 [node name="Void" type="Area2D" parent="Map" unique_id=1946908580]
