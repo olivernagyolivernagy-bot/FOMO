@@ -109,8 +109,8 @@ scale = Vector2(0.30189502, 1.9453126)
 texture = SubResource("CompressedTexture2D_vsvp5")
 
 [node name="Icon3" type="Sprite2D" parent="Map/TestMap" unique_id=1278248725]
-position = Vector2(-187, -86.00001)
-scale = Vector2(8.156773, 0.22525935)
+position = Vector2(-186.01674, -86.7917)
+scale = Vector2(8.172136, 0.23762962)
 texture = ExtResource("2_vsvp5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Map/TestMap" unique_id=2022992323]

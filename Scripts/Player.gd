@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Up") and !Dead:
 		JumpBufferTimer.start()
 	
-	if (is_on_floor() or !CoyoteTimer.is_stopped() or Climbing) and !JumpBufferTimer.is_stopped():
+	if (is_on_floor() or !CoyoteTimer.is_stopped()) and !JumpBufferTimer.is_stopped():
 		velocity.y = -JumpStrength
 	
 	if Input.is_action_just_released("Up") and velocity.y < 0:

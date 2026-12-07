@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcs6ca2tsmawf"
-path="res://.godot/imported/GOButton.png-285a7d92ab0175debdf16481619dbde5.ctex"
+uid="uid://bad84rbfydwni"
+path="res://.godot/imported/SettingsBackground.png-ba430e0a105e9314eabeed3fd10e9751.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/UI/GOButton.png"
-dest_files=["res://.godot/imported/GOButton.png-285a7d92ab0175debdf16481619dbde5.ctex"]
+source_file="res://Assets/Sprites/UI/SettingsBackground.png"
+dest_files=["res://.godot/imported/SettingsBackground.png-ba430e0a105e9314eabeed3fd10e9751.ctex"]
 
 [params]
 
