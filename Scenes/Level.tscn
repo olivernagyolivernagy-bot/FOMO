@@ -50,12 +50,6 @@ position = Vector2(89, -125)
 
 [node name="TestMap" type="StaticBody2D" parent="Map" unique_id=266301505]
 
-[node name="CollisionShape2D10" type="CollisionShape2D" parent="Map/TestMap" unique_id=894737639]
-position = Vector2(703, -45.999996)
-rotation = -1.5080768
-scale = Vector2(1.470739, -1.3046992)
-shape = SubResource("RectangleShape2D_8rbpu")
-
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="Map/TestMap" unique_id=1172425697]
 position = Vector2(556.0693, -27.368538)
 rotation = -0.6667234
@@ -175,7 +169,7 @@ offset_left = -7706.0
 offset_top = -4056.0
 offset_right = 8227.0
 offset_bottom = 3252.0
-color = Color(0.40784314, 0.65882355, 0.8666667, 1)
+color = Color(0.16862746, 0.16862746, 0.16862746, 1)
 metadata/_edit_lock_ = true
 
 [node name="Void" type="Area2D" parent="Map" unique_id=1946908580]
