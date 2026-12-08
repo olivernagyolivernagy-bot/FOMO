@@ -26,21 +26,22 @@ func _process(delta: float) -> void:
 	if Grabbed:
 		XPos = clamp(XPos, -SliderLength, SliderLength)
 		SliderPoint.position.x = XPos
+	
 	CurrentValue = int(round((1+SliderPoint.position.x/SliderLength)*5))
 	if  CurrentValue <= 10:
 		SliderLabel.text = str(Value," ",CurrentValue)
 	elif CurrentValue > 10:
 		SliderLabel.text = str(Value," 11")
 
-	if CurrentValue == 10:
+	if CurrentValue == 10 and Grabbed:
 		BreakDamage += 1
-	elif CurrentValue < 10 and BreakDamage > 0:
+	elif (CurrentValue < 10 and BreakDamage > 0) or(!Grabbed and BreakDamage > 0):
 		BreakDamage -= 5
 	
 	if BreakDamage > BreakFource:
 		SliderButton.disabled = true
 		Grabbed = false
-		SliderPoint.position.x = move_toward(SliderPoint.position.x, SliderPoint.position.x + 500, 15)
+		SliderPoint.position.x = SliderPoint.position.x + 1000
 		LimitSurpassed = true
 		emit_signal("Surpassed",Value)
 	
