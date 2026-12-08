@@ -1,7 +1,7 @@
-extends Node2D
+extends Control
 
-@onready var Sprite = $AnimatedSprite2D
-@onready var PlayButton = $Button
+@onready var Sprite = $PlayButton/AnimatedSprite2D
+@onready var PlayButton = $PlayButton/Button
 
 func _ready() -> void:
 	Sprite.play("Normal")

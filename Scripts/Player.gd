@@ -20,6 +20,12 @@ var Climbing = false
 var Dead = false
 var Crouching = false
 
+func  _ready() -> void:
+	Fade.color = Color()
+	var FadeTweenIn = create_tween()
+	FadeTweenIn.tween_property(Fade, "color", Color(0.0, 0.0, 0.0, 0.0), FadeTime*2)
+	FadeTweenIn.play()
+
 func JumpGravity():
 	if velocity.y < 0:
 		return Gravity

@@ -131,6 +131,7 @@ height = 32.0
 script = ExtResource("1_kyqiw")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=711843599]
+z_index = 1
 sprite_frames = SubResource("SpriteFrames_oyj8s")
 animation = &"Climb"
 

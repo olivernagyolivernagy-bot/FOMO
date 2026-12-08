@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b56a08c6loamw" path="res://Assets/Sprites/Map/ChainSaw.png" id="1_fmvxe"]
 [ext_resource type="Script" uid="uid://dy6afx0ls7nir" path="res://Scripts/ChainSaw.gd" id="1_j13hd"]
+[ext_resource type="Texture2D" uid="uid://cl6jy2gy2bhwk" path="res://Assets/Sprites/Map/ChainSawNoise.png" id="3_umoxb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kdvir"]
 atlas = ExtResource("1_fmvxe")
@@ -37,10 +38,36 @@ animations = [{
 radius = 8.0
 height = 38.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xc1j"]
+atlas = ExtResource("3_umoxb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4f40"]
+atlas = ExtResource("3_umoxb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j13hd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xc1j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4f40")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_umoxb"]
+radius = 70.00714
+
 [node name="ChainSaw" type="Area2D" unique_id=1961994938]
 script = ExtResource("1_j13hd")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2053835997]
+z_index = 1
 sprite_frames = SubResource("SpriteFrames_dgdw3")
 animation = &"On"
 frame_progress = 0.5456255
@@ -48,4 +75,18 @@ frame_progress = 0.5456255
 [node name="DamageCollision" type="CollisionShape2D" parent="." unique_id=1229373716]
 shape = SubResource("CapsuleShape2D_fmvxe")
 
+[node name="NoiseSprite" type="AnimatedSprite2D" parent="." unique_id=757175842]
+visible = false
+z_index = 2
+position = Vector2(0, -40)
+sprite_frames = SubResource("SpriteFrames_j13hd")
+frame_progress = 0.13888524
+
+[node name="NoiseArea" type="Area2D" parent="." unique_id=2051691080]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NoiseArea" unique_id=485871460]
+shape = SubResource("CircleShape2D_umoxb")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="NoiseArea" to="." method="_on_noise_area_body_entered"]
+[connection signal="body_exited" from="NoiseArea" to="." method="_on_noise_area_body_exited"]

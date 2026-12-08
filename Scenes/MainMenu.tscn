@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://ti7eq5nsagxy"]
 
-[ext_resource type="Script" uid="uid://cnipe7pebc0iq" path="res://Scripts/PlayButton.gd" id="1_853f1"]
+[ext_resource type="Script" uid="uid://cnipe7pebc0iq" path="res://Scripts/MainMenu.gd" id="1_853f1"]
 [ext_resource type="Texture2D" uid="uid://go23mh3vholv" path="res://Assets/Sprites/UI/PlayButtonSheet.png" id="1_tt5f1"]
 [ext_resource type="Texture2D" uid="uid://bad84rbfydwni" path="res://Assets/Sprites/UI/SettingsBackground.png" id="3_8saeu"]
-[ext_resource type="Script" uid="uid://thdkmhgootnf" path="res://Scripts/SettingsMenu.gd" id="3_ghw46"]
-[ext_resource type="Texture2D" uid="uid://cnyp70xl8j2sd" path="res://Assets/Sprites/UI/SliderBall.png" id="5_8um5k"]
-[ext_resource type="Texture2D" uid="uid://1bm43logbd7c" path="res://Assets/Sprites/UI/SliderBar.png" id="5_df05h"]
-[ext_resource type="Script" uid="uid://jctxwctuvc34" path="res://Scripts/Slider.gd" id="5_xim88"]
-[ext_resource type="FontFile" uid="uid://cw7qxu803yjvu" path="res://Assets/Misc/Silkscreen-Regular.ttf" id="8_koqhg"]
+[ext_resource type="PackedScene" uid="uid://3g1kntcfx6ck" path="res://Scenes/Slider.tscn" id="5_df05h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_853f1"]
 atlas = ExtResource("1_tt5f1")
@@ -41,6 +37,18 @@ animations = [{
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8um5k"]
 
+[sub_resource type="GDScript" id="GDScript_ghw46"]
+script/source = "extends Node2D
+
+@onready var BackgroundSprite = $BackgroundSprite
+
+func _ready() -> void:
+	BackgroundSprite.play(\"Normal\")
+
+func _process(delta: float) -> void:
+	pass
+"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ghw46"]
 atlas = ExtResource("3_8saeu")
 region = Rect2(300, 0, 300, 150)
@@ -63,16 +71,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_koqhg"]
-noise_type = 0
-frequency = 0.0507
-fractal_octaves = 1
-
-[sub_resource type="LabelSettings" id="LabelSettings_xim88"]
-font = ExtResource("8_koqhg")
-font_size = 8
-font_color = Color(0, 0, 0, 1)
-
 [node name="MainMenu" type="Control" unique_id=1615041967]
 layout_mode = 3
 anchors_preset = 15
@@ -80,6 +78,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_853f1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1190073201]
 zoom = Vector2(5, 5)
@@ -99,7 +98,6 @@ metadata/_edit_lock_ = true
 
 [node name="PlayButton" type="Node2D" parent="." unique_id=512547415]
 position = Vector2(0, 80)
-script = ExtResource("1_853f1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PlayButton" unique_id=2002499255]
 sprite_frames = SubResource("SpriteFrames_bnhvo")
@@ -123,7 +121,7 @@ metadata/_edit_lock_ = true
 
 [node name="SettingsMenu" type="Node2D" parent="." unique_id=1933153251]
 position = Vector2(0, -15)
-script = ExtResource("3_ghw46")
+script = SubResource("GDScript_ghw46")
 
 [node name="BackgroundSprite" type="AnimatedSprite2D" parent="SettingsMenu" unique_id=1791578126]
 sprite_frames = SubResource("SpriteFrames_853f1")
@@ -131,36 +129,7 @@ animation = &"Normal"
 frame_progress = 0.09700304
 metadata/_edit_lock_ = true
 
-[node name="Slider" type="Node2D" parent="." unique_id=483564981]
+[node name="Volume" parent="." unique_id=440427009 instance=ExtResource("5_df05h")]
 position = Vector2(-70, -45)
-script = ExtResource("5_xim88")
-NewNoise = SubResource("FastNoiseLite_koqhg")
 
-[node name="SliderBall" type="Sprite2D" parent="Slider" unique_id=1042219513]
-z_index = 1
-texture = ExtResource("5_8um5k")
-
-[node name="Button" type="Button" parent="Slider/SliderBall" unique_id=392645489]
-self_modulate = Color(1, 1, 1, 0)
-z_index = 2
-offset_left = -8.0
-offset_top = -8.0
-offset_right = 8.0
-offset_bottom = 8.0
-
-[node name="SliderBar" type="Sprite2D" parent="Slider" unique_id=136004698]
-texture = ExtResource("5_df05h")
-
-[node name="Label" type="Label" parent="Slider" unique_id=381571448]
-texture_filter = 1
-texture_repeat = 1
-offset_left = -46.0
-offset_top = -19.0
-offset_right = 52.0
-offset_bottom = 2.0
-text = "Volume: 5"
-label_settings = SubResource("LabelSettings_xim88")
-
-[connection signal="pressed" from="PlayButton/Button" to="PlayButton" method="_on_button_pressed"]
-[connection signal="button_down" from="Slider/SliderBall/Button" to="Slider" method="_on_button_button_down"]
-[connection signal="button_up" from="Slider/SliderBall/Button" to="Slider" method="_on_button_button_up"]
+[connection signal="pressed" from="PlayButton/Button" to="." method="_on_button_pressed"]

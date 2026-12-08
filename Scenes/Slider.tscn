@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://3g1kntcfx6ck"]
+
+[ext_resource type="Script" uid="uid://jctxwctuvc34" path="res://Scripts/Slider.gd" id="1_hd6dn"]
+[ext_resource type="Texture2D" uid="uid://cnyp70xl8j2sd" path="res://Assets/Sprites/UI/SliderBall.png" id="2_y5jhp"]
+[ext_resource type="Texture2D" uid="uid://1bm43logbd7c" path="res://Assets/Sprites/UI/SliderBar.png" id="3_3pakh"]
+[ext_resource type="FontFile" uid="uid://cw7qxu803yjvu" path="res://Assets/Misc/Silkscreen-Regular.ttf" id="4_bosdo"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_koqhg"]
+noise_type = 3
+seed = 1
+frequency = 0.1561
+fractal_octaves = 1
+fractal_lacunarity = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_xim88"]
+font = ExtResource("4_bosdo")
+font_size = 8
+font_color = Color(0, 0, 0, 1)
+
+[node name="Slider" type="Node2D" unique_id=440427009]
+script = ExtResource("1_hd6dn")
+NewNoise = SubResource("FastNoiseLite_koqhg")
+
+[node name="SliderBall" type="Sprite2D" parent="." unique_id=496602588]
+z_index = 1
+texture = ExtResource("2_y5jhp")
+
+[node name="Button" type="Button" parent="SliderBall" unique_id=1172918240]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 2
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="SliderBar" type="Sprite2D" parent="." unique_id=998798561]
+texture = ExtResource("3_3pakh")
+
+[node name="Label" type="Label" parent="." unique_id=820177847]
+texture_filter = 1
+texture_repeat = 1
+offset_left = -46.0
+offset_top = -19.0
+offset_right = 52.0
+offset_bottom = 2.0
+text = "Volume: 5"
+label_settings = SubResource("LabelSettings_xim88")
+
+[connection signal="button_down" from="SliderBall/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="SliderBall/Button" to="." method="_on_button_button_up"]

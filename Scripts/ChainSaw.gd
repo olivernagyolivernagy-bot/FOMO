@@ -1,18 +1,24 @@
 extends Area2D
 
-var On = true
+@export var Volume = false
 
 @onready var Sprite = $Sprite
+@onready var VolumeSprite = $NoiseSprite
 
 func _process(delta: float) -> void:
-	if On:
-		Sprite.play("On")
-	elif !On:
-		Sprite.play("Off")
-
-
-
+	Sprite.play("On")
+	VolumeSprite.play("default")
+	if Volume:
+		VolumeSprite.visible = true
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		body.Die()
+
+func _on_noise_area_body_entered(body: Node2D) -> void:
+	if body.name == "Player" and Volume:
+		body.Speed = body.Speed / 4
+
+func _on_noise_area_body_exited(body: Node2D) -> void:
+	if body.name == "Player" and Volume:
+		body.Speed = body.Speed * 4

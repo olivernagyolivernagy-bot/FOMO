@@ -4,10 +4,13 @@ extends Node2D
 @onready var SliderLabel = $Label
 @onready var SliderButton = $SliderBall/Button
 
-@export var Value := "Volume"
+@export var Value = "Volume"
+
 @export var SliderLength := 96/2-2
 @export var BreakFource = 500
 @export var NewNoise: FastNoiseLite
+
+signal Surpassed
 
 var LimitSurpassed = false
 var TimePassed = 0
@@ -32,13 +35,14 @@ func _process(delta: float) -> void:
 	if CurrentValue == 10:
 		BreakDamage += 1
 	elif CurrentValue < 10 and BreakDamage > 0:
-		BreakDamage -= 1
+		BreakDamage -= 5
 	
 	if BreakDamage > BreakFource:
 		SliderButton.disabled = true
 		Grabbed = false
-		SliderPoint.position.x = move_toward(SliderPoint.position.x, SliderPoint.position.x + 500, 8)
+		SliderPoint.position.x = move_toward(SliderPoint.position.x, SliderPoint.position.x + 500, 15)
 		LimitSurpassed = true
+		emit_signal("Surpassed",Value)
 	
 	SliderPoint.position.y = SliderYPos + NewNoise.get_noise_2d(0, TimePassed) * BreakDamage/40 
 
