@@ -35,7 +35,7 @@ func SettingSurpassed(Value):
 		BrightnessSurpassed = true
 		SceneInstance.BrightnessModifier = true
 		print("Brightness Surpassed")
-	
+		SceneInstance.GraphicsModifier = true
 		
 
 	

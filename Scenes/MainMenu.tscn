@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cyahdvihfvvx1" path="res://Assets/Sprites/Map/Platform2.png" id="3_koqhg"]
 [ext_resource type="Texture2D" uid="uid://c00i4apg6a8bo" path="res://Assets/Sprites/Map/Platform1.png" id="4_cmrfp"]
 [ext_resource type="PackedScene" uid="uid://3g1kntcfx6ck" path="res://Scenes/Slider.tscn" id="5_df05h"]
+[ext_resource type="Texture2D" uid="uid://dhx3rjnhwdeu6" path="res://Assets/Sprites/UI/SettingBox.png" id="8_koqhg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_853f1"]
 atlas = ExtResource("1_tt5f1")
@@ -217,7 +218,7 @@ offset_left = -228.51999
 offset_top = -113.08
 offset_right = 264.0
 offset_bottom = 161.0
-color = Color(0.16862746, 0.16862746, 0.16862746, 0.84313726)
+color = Color(0.20392157, 0.5686275, 0.8352941, 0.8784314)
 metadata/_edit_lock_ = true
 
 [node name="PlayButton" type="Node2D" parent="." unique_id=512547415]
@@ -259,5 +260,22 @@ position = Vector2(-70, -45)
 [node name="Brightness" parent="." unique_id=1011880009 instance=ExtResource("5_df05h")]
 position = Vector2(70, -45)
 Value = "Brightness"
+
+[node name="SettingsBox" type="Node2D" parent="." unique_id=1718661487]
+
+[node name="Sprite" type="Sprite2D" parent="SettingsBox" unique_id=293688298]
+texture = ExtResource("8_koqhg")
+
+[node name="Increase" type="Button" parent="SettingsBox" unique_id=697020284]
+offset_left = 24.0
+offset_top = -15.0
+offset_right = 46.0
+offset_bottom = 17.0
+
+[node name="Decrease" type="Button" parent="SettingsBox" unique_id=1879575603]
+offset_left = -48.0
+offset_top = -16.0
+offset_right = -26.0
+offset_bottom = 16.0
 
 [connection signal="pressed" from="PlayButton/Button" to="." method="_on_button_pressed"]

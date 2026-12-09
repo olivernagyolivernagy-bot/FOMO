@@ -193,4 +193,44 @@ position = Vector2(324, -48)
 rotation = -1.5707963
 texture = ExtResource("4_o3qh3")
 
+[node name="ColorRect4" type="ColorRect" parent="Background2" unique_id=109422846]
+z_index = -26
+z_as_relative = false
+offset_left = -178.0
+offset_top = -239.0
+offset_right = 393.0
+offset_bottom = -106.0
+color = Color(0.20392157, 0.5686275, 0.8352941, 1)
+metadata/_edit_lock_ = true
+
+[node name="ColorRect3" type="ColorRect" parent="Background2" unique_id=1219239769]
+z_index = -26
+z_as_relative = false
+offset_left = 135.0
+offset_top = -241.0
+offset_right = 346.0
+offset_bottom = 154.0
+color = Color(0.20392157, 0.5686275, 0.8352941, 1)
+metadata/_edit_lock_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="Background2" unique_id=1056209890]
+z_index = -26
+z_as_relative = false
+offset_left = -146.0
+offset_top = -235.0
+offset_right = 67.0
+offset_bottom = 160.0
+color = Color(0.20392157, 0.5686275, 0.8352941, 1)
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Background2" unique_id=235316518]
+z_index = -26
+z_as_relative = false
+offset_left = -184.0
+offset_top = -83.0
+offset_right = 387.0
+offset_bottom = 59.0
+color = Color(0.20392157, 0.5686275, 0.8352941, 1)
+metadata/_edit_lock_ = true
+
 [connection signal="pressed" from="PlayButton/Button" to="." method="_on_button_pressed"]
