@@ -73,6 +73,16 @@ size = Vector2(59.000008, 417.5)
 [node name="Level" type="Node2D" unique_id=1767276146]
 script = ExtResource("1_or7tv")
 
+[node name="BrightnessRect" type="ColorRect" parent="." unique_id=1498536995]
+visible = false
+z_index = 10
+offset_left = -7706.0
+offset_top = -4056.0
+offset_right = 8227.0
+offset_bottom = 3252.0
+color = Color(1, 1, 1, 0.94509804)
+metadata/_edit_lock_ = true
+
 [node name="Void" type="Area2D" parent="." unique_id=1946908580]
 script = ExtResource("4_fuudy")
 
@@ -101,7 +111,8 @@ disable_mode = 2
 script = ExtResource("4_5rrr5")
 
 [node name="ChainSaw" parent="Map" unique_id=1961994938 groups=["ChainSaw"] instance=ExtResource("7_ienac")]
-position = Vector2(-571, -119)
+position = Vector2(-634, -159)
+rotation = 1.5707964
 
 [node name="ChainSaw3" parent="Map" unique_id=1937068186 groups=["ChainSaw"] instance=ExtResource("7_ienac")]
 position = Vector2(-557, -585)
@@ -544,6 +555,9 @@ shape = SubResource("RectangleShape2D_yyp3s")
 [node name="CollisionShape2D14" type="CollisionShape2D" parent="Map/Collisions" unique_id=894844399]
 position = Vector2(-683.5, -357.25)
 shape = SubResource("RectangleShape2D_44tr1")
+
+[node name="ChainSaw2" parent="Map" unique_id=159813782 groups=["ChainSaw"] instance=ExtResource("7_ienac")]
+position = Vector2(-299, -140)
 
 [connection signal="body_entered" from="Void" to="Void" method="_on_body_entered"]
 [connection signal="body_entered" from="Map/Trophy" to="Map/Trophy" method="_on_body_entered"]

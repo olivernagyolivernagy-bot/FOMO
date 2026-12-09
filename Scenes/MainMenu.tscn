@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cnipe7pebc0iq" path="res://Scripts/MainMenu.gd" id="1_853f1"]
 [ext_resource type="Texture2D" uid="uid://go23mh3vholv" path="res://Assets/Sprites/UI/PlayButtonSheet.png" id="1_tt5f1"]
+[ext_resource type="Texture2D" uid="uid://bkwj8hn8n5vps" path="res://Assets/Sprites/Map/Platform3.png" id="2_xim88"]
 [ext_resource type="Texture2D" uid="uid://bad84rbfydwni" path="res://Assets/Sprites/UI/SettingsBackground.png" id="3_8saeu"]
+[ext_resource type="Texture2D" uid="uid://cyahdvihfvvx1" path="res://Assets/Sprites/Map/Platform2.png" id="3_koqhg"]
+[ext_resource type="Texture2D" uid="uid://c00i4apg6a8bo" path="res://Assets/Sprites/Map/Platform1.png" id="4_cmrfp"]
 [ext_resource type="PackedScene" uid="uid://3g1kntcfx6ck" path="res://Scenes/Slider.tscn" id="5_df05h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_853f1"]
@@ -80,11 +83,132 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_853f1")
 
+[node name="Sprites" type="Node2D" parent="." unique_id=1938536629]
+z_index = -7
+position = Vector2(-60, 86)
+
+[node name="Platform23" type="Sprite2D" parent="Sprites" unique_id=1841040160]
+z_index = -7
+position = Vector2(85, -145)
+rotation = -0.4853902
+texture = ExtResource("2_xim88")
+
+[node name="Platform20" type="Sprite2D" parent="Sprites" unique_id=519458259]
+z_index = -7
+position = Vector2(167.99994, 13.000015)
+rotation = 0.3844694
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_xim88")
+
+[node name="Platform18" type="Sprite2D" parent="Sprites" unique_id=2075763057]
+z_index = -7
+position = Vector2(214, -125)
+rotation = -1.8895079
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_xim88")
+
+[node name="Platform16" type="Sprite2D" parent="Sprites" unique_id=1217090101]
+z_index = -7
+position = Vector2(-284, -111)
+texture = ExtResource("2_xim88")
+
+[node name="Platform17" type="Sprite2D" parent="Sprites" unique_id=1416995016]
+z_index = -7
+position = Vector2(-183, -58.000015)
+rotation = 0.7878638
+texture = ExtResource("2_xim88")
+
+[node name="Platform15" type="Sprite2D" parent="Sprites" unique_id=1101446404]
+z_index = -7
+position = Vector2(-59, -220)
+rotation = -2.1427176
+texture = ExtResource("2_xim88")
+
+[node name="Platform13" type="Sprite2D" parent="Sprites" unique_id=557942196]
+z_index = -7
+position = Vector2(31.00003, -99)
+rotation = 1.7064452
+texture = ExtResource("2_xim88")
+
+[node name="Platform14" type="Sprite2D" parent="Sprites" unique_id=23892725]
+z_index = -7
+position = Vector2(-30, -151)
+rotation = 2.7018228
+texture = ExtResource("2_xim88")
+
+[node name="Platform12" type="Sprite2D" parent="Sprites" unique_id=293880633]
+z_index = -7
+position = Vector2(276, -45.000015)
+rotation = -0.20803589
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_xim88")
+
+[node name="Platform11" type="Sprite2D" parent="Sprites" unique_id=1782343354]
+z_index = -7
+position = Vector2(6.9999924, -253)
+rotation = -2.0667844
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_xim88")
+
+[node name="Platform10" type="Sprite2D" parent="Sprites" unique_id=235739383]
+z_index = -7
+position = Vector2(-103.99999, -214)
+rotation = 2.0920508
+texture = ExtResource("2_xim88")
+
+[node name="Platform4" type="Sprite2D" parent="Sprites" unique_id=1428210936]
+z_index = -7
+position = Vector2(189, -172)
+texture = ExtResource("2_xim88")
+
+[node name="Platform5" type="Sprite2D" parent="Sprites" unique_id=1930074973]
+z_index = -7
+position = Vector2(7, -195)
+texture = ExtResource("4_cmrfp")
+
+[node name="Platform6" type="Sprite2D" parent="Sprites" unique_id=1297640458]
+z_index = -7
+position = Vector2(-139, -135)
+texture = ExtResource("4_cmrfp")
+
+[node name="Platform7" type="Sprite2D" parent="Sprites" unique_id=1014739347]
+z_index = -7
+position = Vector2(-93, -273)
+texture = ExtResource("2_xim88")
+
+[node name="Platform8" type="Sprite2D" parent="Sprites" unique_id=1579989874]
+z_index = -7
+position = Vector2(-50, -339)
+rotation = 1.5707964
+texture = ExtResource("4_cmrfp")
+
+[node name="Platform9" type="Sprite2D" parent="Sprites" unique_id=1882599712]
+z_index = -7
+position = Vector2(-131, -74)
+rotation = 1.24647
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_xim88")
+
+[node name="Platform2" type="Sprite2D" parent="Sprites" unique_id=1048993517]
+z_index = -7
+texture = ExtResource("3_koqhg")
+
+[node name="Platform3" type="Sprite2D" parent="Sprites" unique_id=1047449300]
+z_index = -7
+position = Vector2(224, 7)
+rotation = 1.5707964
+texture = ExtResource("4_cmrfp")
+
+[node name="Platform1" type="Sprite2D" parent="Sprites" unique_id=1215545616]
+z_index = -7
+position = Vector2(324, -48)
+rotation = -1.5707963
+texture = ExtResource("4_cmrfp")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1190073201]
 zoom = Vector2(5, 5)
 
 [node name="Background" type="ColorRect" parent="." unique_id=596190762]
-z_index = -100
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.019000001
@@ -93,7 +217,7 @@ offset_left = -228.51999
 offset_top = -113.08
 offset_right = 264.0
 offset_bottom = 161.0
-color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+color = Color(0.16862746, 0.16862746, 0.16862746, 0.84313726)
 metadata/_edit_lock_ = true
 
 [node name="PlayButton" type="Node2D" parent="." unique_id=512547415]
@@ -131,5 +255,9 @@ metadata/_edit_lock_ = true
 
 [node name="Volume" parent="." unique_id=440427009 instance=ExtResource("5_df05h")]
 position = Vector2(-70, -45)
+
+[node name="Brightness" parent="." unique_id=1011880009 instance=ExtResource("5_df05h")]
+position = Vector2(70, -45)
+Value = "Brightness"
 
 [connection signal="pressed" from="PlayButton/Button" to="." method="_on_button_pressed"]

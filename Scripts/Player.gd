@@ -19,8 +19,10 @@ extends CharacterBody2D
 var Climbing = false
 var Dead = false
 var Crouching = false
+var SpawnPoint = Vector2.ZERO
 
 func  _ready() -> void:
+	SpawnPoint = global_position
 	Fade.color = Color()
 	var FadeTweenIn = create_tween()
 	FadeTweenIn.tween_property(Fade, "color", Color(0.0, 0.0, 0.0, 0.0), FadeTime*2)
@@ -112,5 +114,8 @@ func  Die():
 	FadeTweenOut.play()
 	await FadeTweenOut.finished
 	await get_tree().create_timer(FadeTime).timeout
-	get_tree().reload_current_scene()
-	
+	self.position = SpawnPoint
+	Dead = false	
+	var FadeTweenIn = create_tween()
+	FadeTweenIn.tween_property(Fade, "color", Color(0.0, 0.0, 0.0, 0.0), FadeTime*2)
+	FadeTweenIn.play()

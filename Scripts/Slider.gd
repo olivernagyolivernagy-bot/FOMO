@@ -3,12 +3,14 @@ extends Node2D
 @onready var SliderPoint = $SliderBall
 @onready var SliderLabel = $Label
 @onready var SliderButton = $SliderBall/Button
+@onready var SliderBar = $SliderBar
 
 @export var Value = "Volume"
 
 @export var SliderLength := 96/2-2
 @export var BreakFource = 500
 @export var NewNoise: FastNoiseLite
+
 
 signal Surpassed
 
@@ -41,6 +43,7 @@ func _process(delta: float) -> void:
 	if BreakDamage > BreakFource:
 		SliderButton.disabled = true
 		Grabbed = false
+		SliderBar.texture = preload("res://Assets/Sprites/UI/BrockenSliderBar.png")
 		SliderPoint.position.x = SliderPoint.position.x + 1000
 		LimitSurpassed = true
 		emit_signal("Surpassed",Value)

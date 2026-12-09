@@ -5,8 +5,11 @@ extends Control
 @onready var Background = $SettingsMenu/BackgroundSprite
 
 @onready var VolumeSlider = $Volume
+@onready var BrightnessSlider = $Brightness
 
 var VolumeSurpassed = false
+var BrightnessSurpassed = false
+
 
 var Scene: PackedScene = preload("res://Scenes/Level.tscn")
 var SceneInstance = Scene.instantiate()
@@ -15,7 +18,8 @@ func _ready() -> void:
 	Background.play("Normal")
 	Sprite.play("Normal")
 	VolumeSlider.connect("Surpassed",SettingSurpassed)
-	
+	BrightnessSlider.connect("Surpassed",SettingSurpassed)
+
 
 func _on_button_pressed() -> void:
 	get_tree().root.add_child(SceneInstance)
@@ -27,6 +31,11 @@ func SettingSurpassed(Value):
 		VolumeSurpassed = true
 		SceneInstance.VolumeModifier = true
 		print("Volume Surpassed")
+	if Value == "Brightness":
+		BrightnessSurpassed = true
+		SceneInstance.BrightnessModifier = true
+		print("Brightness Surpassed")
+	
 		
 
 	
