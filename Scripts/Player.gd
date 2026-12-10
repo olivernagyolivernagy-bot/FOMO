@@ -8,7 +8,10 @@ extends CharacterBody2D
 @export var FallGravity := 1650
 @export var JumpStrength := 275
 @export var FadeTime := 1
+@export var ScreenShaking = false
+@export var NewNoise: FastNoiseLite
 
+@onready var Camera = $Camera
 @onready var CoyoteTimer = $CoyoteTime
 @onready var Sprite = $Sprite
 @onready var Fade = $FadeRect
@@ -16,12 +19,15 @@ extends CharacterBody2D
 @onready var CollisionShape = $Collision
 @onready var CrouchCollisionShape = $CrouchCollision
 
+var TimePassed = 0
 var Climbing = false
 var Dead = false
 var Crouching = false
 var SpawnPoint = Vector2.ZERO
+var CameraPos = Vector2.ZERO
 
 func  _ready() -> void:
+	CameraPos = Camera.position
 	SpawnPoint = global_position
 	Fade.color = Color()
 	var FadeTweenIn = create_tween()
@@ -40,12 +46,10 @@ func _physics_process(delta: float) -> void:
 		Crouching = true
 		CollisionShape.disabled = true
 		CrouchCollisionShape.disabled = false
-		print("Crouching")
 	elif !Input.is_action_pressed("Down"):
 		Crouching = false
 		CollisionShape.disabled = false
 		CrouchCollisionShape.disabled = true
-	
 	
 	if is_on_wall_only() and velocity.y > 0 and !Input.is_action_pressed("Down"):
 		velocity.y = 0
@@ -79,9 +83,11 @@ func _physics_process(delta: float) -> void:
 	
 	Animations(InputDirection)
 	move_and_slide()
+	ScreenShake(delta)
 	
 	if WasOnFloor and !is_on_floor():
 		CoyoteTimer.start()
+	
 
 func Animations(InputDirection):
 	
@@ -119,3 +125,16 @@ func  Die():
 	var FadeTweenIn = create_tween()
 	FadeTweenIn.tween_property(Fade, "color", Color(0.0, 0.0, 0.0, 0.0), FadeTime*2)
 	FadeTweenIn.play()
+
+func ScreenShake(delta):
+	TimePassed += delta * 500
+	if ScreenShaking:
+		Camera.position.x = CameraPos.x + NewNoise.get_noise_2d(TimePassed, 0) * 20
+		Camera.position.y = CameraPos.y + NewNoise.get_noise_2d(0, TimePassed) * 20
+		Camera.drag_horizontal_enabled = false
+		Camera.drag_vertical_enabled = false
+	else:
+		Camera.position.y = move_toward(Camera.position.y, CameraPos.y, 5)
+		Camera.position.x = move_toward(Camera.position.x, CameraPos.x, 5)
+		Camera.drag_horizontal_enabled = true
+		Camera.drag_vertical_enabled = true

@@ -18,7 +18,9 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_noise_area_body_entered(body: Node2D) -> void:
 	if body.name == "Player" and Volume:
 		body.Speed = body.Speed / 4
+		body.ScreenShaking = true
 
 func _on_noise_area_body_exited(body: Node2D) -> void:
 	if body.name == "Player" and Volume:
 		body.Speed = body.Speed * 4
+		body.ScreenShaking = false

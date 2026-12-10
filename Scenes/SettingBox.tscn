@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://bbckxmj5e3gkk"]
+
+[ext_resource type="Script" uid="uid://d0pu5nrb3m6ow" path="res://Scripts/SettingsBox.gd" id="1_chquu"]
+[ext_resource type="Texture2D" uid="uid://dhx3rjnhwdeu6" path="res://Assets/Sprites/UI/SettingBox.png" id="2_cmmtl"]
+[ext_resource type="FontFile" uid="uid://cw7qxu803yjvu" path="res://Assets/Misc/Silkscreen-Regular.ttf" id="3_ukgr4"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_loo7a"]
+frequency = 0.1024
+fractal_octaves = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_koqhg"]
+font = ExtResource("3_ukgr4")
+font_size = 8
+font_color = Color(0, 0, 0, 1)
+
+[node name="SettingsBox" type="Node2D" unique_id=881999959]
+script = ExtResource("1_chquu")
+NewNoise = SubResource("FastNoiseLite_loo7a")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1633331439]
+texture = ExtResource("2_cmmtl")
+
+[node name="Increase" type="Button" parent="." unique_id=2115298222]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 24.0
+offset_top = -15.0
+offset_right = 46.0
+offset_bottom = 17.0
+
+[node name="Decrease" type="Button" parent="." unique_id=567547161]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -48.0
+offset_top = -16.0
+offset_right = -26.0
+offset_bottom = 16.0
+
+[node name="Label" type="Label" parent="." unique_id=1947963782]
+z_index = 5
+z_as_relative = false
+offset_left = -20.0
+offset_top = -11.0
+offset_right = 20.0
+offset_bottom = 12.0
+text = "MAX"
+label_settings = SubResource("LabelSettings_koqhg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Increase" to="." method="_on_increase_pressed"]
+[connection signal="pressed" from="Decrease" to="." method="_on_decrease_pressed"]

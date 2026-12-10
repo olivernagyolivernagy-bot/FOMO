@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bkwj8hn8n5vps" path="res://Assets/Sprites/Map/Platform3.png" id="5_xylue"]
 [ext_resource type="PackedScene" uid="uid://ckdgucwataiyi" path="res://Scenes/Enviroment/Trophy.tscn" id="6_tj5wv"]
 [ext_resource type="PackedScene" uid="uid://vq4b1egvqqju" path="res://Scenes/Enviroment/ChainSaw.tscn" id="7_ienac"]
+[ext_resource type="AudioStream" uid="uid://cu8u4t8c84xlw" path="res://Assets/Sounds/Music.mp3" id="10_133si"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nl7kr"]
 size = Vector2(7519.307, 176.5635)
@@ -557,6 +558,12 @@ shape = SubResource("RectangleShape2D_44tr1")
 
 [node name="ChainSaw2" parent="Map" unique_id=159813782 groups=["ChainSaw"] instance=ExtResource("7_ienac")]
 position = Vector2(-299, -140)
+
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1476667394]
+stream = ExtResource("10_133si")
+volume_db = -6.804
+autoplay = true
+attenuation = 1e-05
 
 [connection signal="body_entered" from="Void" to="Void" method="_on_body_entered"]
 [connection signal="body_entered" from="Map/Trophy" to="Map/Trophy" method="_on_body_entered"]

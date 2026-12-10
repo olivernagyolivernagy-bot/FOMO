@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" uid="uid://wajikfougq78" path="res://Assets/Sprites/Player/JumpSheet.png" id="3_dewec"]
 [ext_resource type="Texture2D" uid="uid://b4deaxy8b85ws" path="res://Assets/Sprites/Player/CrouchWalkSheet.png" id="3_megsn"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_megsn"]
+frequency = 0.1223
+fractal_octaves = 1
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_yoq75"]
 atlas = ExtResource("3_megsn")
 region = Rect2(32, 0, 32, 64)
@@ -129,6 +133,7 @@ height = 32.0
 
 [node name="Player" type="CharacterBody2D" unique_id=2187597]
 script = ExtResource("1_kyqiw")
+NewNoise = SubResource("FastNoiseLite_megsn")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=711843599]
 z_index = 1
@@ -140,6 +145,7 @@ shape = SubResource("CapsuleShape2D_rpqav")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1837919494]
 zoom = Vector2(5, 5)
+position_smoothing_speed = 10.0
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 drag_right_margin = 0.1
