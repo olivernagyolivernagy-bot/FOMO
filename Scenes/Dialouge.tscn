@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://cjhcq7oytx2ys"]
+
+[ext_resource type="Texture2D" uid="uid://cfuncl8oy06xk" path="res://Assets/Sprites/UI/Face.png" id="1_q7pqq"]
+[ext_resource type="Script" uid="uid://b8v7hwu1ea33h" path="res://Scripts/Dialouge.gd" id="1_xn403"]
+[ext_resource type="FontFile" uid="uid://cw7qxu803yjvu" path="res://Assets/Misc/Silkscreen-Regular.ttf" id="2_3lq5a"]
+[ext_resource type="Texture2D" uid="uid://cpy8xuhilgig0" path="res://Assets/Sprites/UI/DialougePass.png" id="4_lk5ny"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lk5ny"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q7pqq"]
+font = ExtResource("2_3lq5a")
+font_size = 8
+font_color = Color(1, 0, 0, 1)
+
+[node name="Dialouge" type="Node2D" unique_id=688550879]
+script = ExtResource("1_xn403")
+NewNoise = SubResource("FastNoiseLite_lk5ny")
+
+[node name="Background2" type="ColorRect" parent="." unique_id=1593424634]
+offset_left = -2730.0
+offset_top = -1393.0
+offset_right = 31.0
+offset_bottom = 225.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1476194354]
+zoom = Vector2(5, 5)
+
+[node name="Background" type="Node2D" parent="." unique_id=1859155422]
+
+[node name="Face" type="Sprite2D" parent="Background" unique_id=1856301205]
+z_index = -1
+texture = ExtResource("1_q7pqq")
+
+[node name="Background" type="ColorRect" parent="Background" unique_id=1343546434]
+z_index = -10
+offset_left = -1365.0
+offset_top = -836.0
+offset_right = 1396.0
+offset_bottom = 782.0
+color = Color(1, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=315272969]
+offset_left = -175.0
+offset_top = -92.0
+offset_right = 26.0
+offset_bottom = 47.0
+text = "John has played super platformer 3 for 2536 hours. He has completed every achievment and every level, yet he still feels empty...
+THERE is more to do, SURPASE and...
+
+COMPLETE THE GAME!!!"
+label_settings = SubResource("LabelSettings_q7pqq")
+autowrap_mode = 3
+
+[node name="PlayButton" type="Node2D" parent="." unique_id=1620279887]
+
+[node name="Sprite" type="Sprite2D" parent="PlayButton" unique_id=47758062]
+position = Vector2(-132, 68)
+texture = ExtResource("4_lk5ny")
+
+[node name="Button" type="Button" parent="PlayButton" unique_id=455950900]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -170.0
+offset_top = 58.0
+offset_right = -93.0
+offset_bottom = 91.0
+
+[connection signal="pressed" from="PlayButton/Button" to="." method="_on_button_pressed"]

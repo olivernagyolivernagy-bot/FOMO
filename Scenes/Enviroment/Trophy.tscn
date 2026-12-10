@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://ckdgucwataiyi"]
 
+[ext_resource type="Script" uid="uid://tlujhd436hkv" path="res://Scripts/Trophy.gd" id="1_2xot2"]
 [ext_resource type="Texture2D" uid="uid://b7076xqrx7ge5" path="res://Assets/Sprites/Map/Trophy.png" id="1_jflle"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xylue"]
 radius = 35.0
 
 [node name="Trophy" type="Area2D" unique_id=1137038068]
+script = ExtResource("1_2xot2")
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=92903076]
+z_index = 20
+z_as_relative = false
+offset_left = -3465.0
+offset_top = -2528.0
+offset_right = 3361.0
+offset_bottom = 2409.0
+color = Color(0, 0, 0, 0)
+metadata/_edit_lock_ = true
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=330869594]
 shape = SubResource("CircleShape2D_xylue")

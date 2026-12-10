@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var BrigtnessRect = $BrightnessRect
+@onready var Trophy = $Map/Trophy
 
 @export var VolumeModifier = false
 @export var BrightnessModifier = false
@@ -14,7 +15,9 @@ func _ready() -> void:
 		BrigtnessRect.visible = true
 	if GraphicsModifier:
 		Engine.max_fps = 12
-	
+	if !VolumeModifier and !BrightnessModifier and !GraphicsModifier:
+		Trophy.Tutorial = true
+		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass

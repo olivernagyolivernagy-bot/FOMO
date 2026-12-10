@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://c00i4apg6a8bo" path="res://Assets/Sprites/Map/Platform1.png" id="4_o3qh3"]
 [ext_resource type="Texture2D" uid="uid://cyahdvihfvvx1" path="res://Assets/Sprites/Map/Platform2.png" id="5_mndjn"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_bsl7i"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_853f1"]
 atlas = ExtResource("2_kwmvw")
 region = Rect2(80, 0, 80, 32)
@@ -46,6 +48,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_g756s")
+NewNoise = SubResource("FastNoiseLite_bsl7i")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1190073201]
 zoom = Vector2(5, 5)
