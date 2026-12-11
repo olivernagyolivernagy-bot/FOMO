@@ -7,7 +7,6 @@ extends Node2D
 @export var BrightnessModifier = false
 @export var GraphicsModifier = false
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if VolumeModifier:
 		get_tree().set_group("ChainSaw", "Volume", true)
@@ -17,7 +16,5 @@ func _ready() -> void:
 		Engine.max_fps = 12
 	if !VolumeModifier and !BrightnessModifier and !GraphicsModifier:
 		Trophy.Tutorial = true
-		
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	elif VolumeModifier and BrightnessModifier and GraphicsModifier:
+		Trophy.Ending = true

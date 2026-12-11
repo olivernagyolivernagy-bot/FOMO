@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://ka0prwld8kgd"]
+
+[ext_resource type="Texture2D" uid="uid://cfuncl8oy06xk" path="res://Assets/Sprites/UI/Face.png" id="2_ufuws"]
+[ext_resource type="FontFile" uid="uid://cw7qxu803yjvu" path="res://Assets/Misc/Silkscreen-Regular.ttf" id="3_libyk"]
+
+[sub_resource type="GDScript" id="GDScript_mva6r"]
+script/source = "extends Node2D
+
+@onready var PlayButton = $PlayButton/Button
+@onready var Camera = $Camera2D
+
+@export var NewNoise: FastNoiseLite
+
+var TimePassed = 0
+var CameraPos = Vector2.ZERO
+
+
+func _ready() -> void:
+	CameraPos = Camera.position
+
+func _process(delta: float) -> void:
+	TimePassed += delta * 10
+	Camera.position.x = CameraPos.x + NewNoise.get_noise_2d(TimePassed, 0) * 10
+	Camera.position.y = CameraPos.y + NewNoise.get_noise_2d(0, TimePassed) * 10
+	
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lk5ny"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_q7pqq"]
+font = ExtResource("3_libyk")
+font_size = 8
+font_color = Color(1, 0, 0, 1)
+
+[node name="Dialouge" type="Node2D" unique_id=688550879]
+script = SubResource("GDScript_mva6r")
+NewNoise = SubResource("FastNoiseLite_lk5ny")
+
+[node name="Background2" type="ColorRect" parent="." unique_id=1593424634]
+offset_left = -2730.0
+offset_top = -1393.0
+offset_right = 31.0
+offset_bottom = 225.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1476194354]
+zoom = Vector2(5, 5)
+
+[node name="Background" type="Node2D" parent="." unique_id=1859155422]
+
+[node name="Face" type="Sprite2D" parent="Background" unique_id=1856301205]
+z_index = -1
+texture = ExtResource("2_ufuws")
+
+[node name="Background" type="ColorRect" parent="Background" unique_id=1343546434]
+z_index = -10
+offset_left = -1365.0
+offset_top = -836.0
+offset_right = 1396.0
+offset_bottom = 782.0
+color = Color(1, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=315272969]
+offset_left = -175.0
+offset_top = -92.0
+offset_right = 26.0
+offset_bottom = 47.0
+text = "John feels the same,
+He relises that he needs to stop seeking validation from video games and that the feeling he was looking for lived in the outside...
+NOt a 5 minute itch.io game"
+label_settings = SubResource("LabelSettings_q7pqq")
+autowrap_mode = 3
