@@ -47,10 +47,12 @@ offset_left = -175.0
 offset_top = -92.0
 offset_right = 26.0
 offset_bottom = 47.0
-text = "John has played super platformer 3 for 2536 hours. He has completed every achievment and every level, yet he still feels empty...
-THERE is more to do, SURPASE and...
+text = "John has played super platformer 3 for 2536 hours. He has completed every achievement and every level, yet he still feels empty...
+THERE is more to do, SURPASS and...
 
-COMPLETE THE GAME!!!"
+COMPLETE THE GAME!!!
+
+CRANK IT TO 11."
 label_settings = SubResource("LabelSettings_q7pqq")
 autowrap_mode = 3
 

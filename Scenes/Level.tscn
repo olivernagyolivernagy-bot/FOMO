@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://fxfneb2olqif"]
 
-[ext_resource type="PackedScene" uid="uid://dv2b2m61in74a" path="res://Scenes/Player.tscn" id="1_0ba56"]
 [ext_resource type="Script" uid="uid://b6qnfqbfhqx08" path="res://Scripts/Level.gd" id="1_or7tv"]
 [ext_resource type="Texture2D" uid="uid://cyahdvihfvvx1" path="res://Assets/Sprites/Map/Platform2.png" id="3_8rbpu"]
 [ext_resource type="Script" uid="uid://bqk4scg6vp5kx" path="res://Scripts/KillArea.gd" id="4_fuudy"]
@@ -8,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bkwj8hn8n5vps" path="res://Assets/Sprites/Map/Platform3.png" id="5_xylue"]
 [ext_resource type="PackedScene" uid="uid://ckdgucwataiyi" path="res://Scenes/Enviroment/Trophy.tscn" id="6_tj5wv"]
 [ext_resource type="PackedScene" uid="uid://vq4b1egvqqju" path="res://Scenes/Enviroment/ChainSaw.tscn" id="7_ienac"]
+[ext_resource type="PackedScene" uid="uid://dv2b2m61in74a" path="res://Scenes/Player.tscn" id="8_5rrr5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nl7kr"]
 size = Vector2(7519.307, 176.5635)
@@ -102,9 +102,6 @@ script = ExtResource("4_fuudy")
 position = Vector2(275, 1277.5641)
 scale = Vector2(1.2131437, -8.387191)
 shape = SubResource("RectangleShape2D_nl7kr")
-
-[node name="Player" parent="." unique_id=2187597 instance=ExtResource("1_0ba56")]
-position = Vector2(-25, -70)
 
 [node name="Map" type="Node2D" parent="." unique_id=2047048104]
 
@@ -566,6 +563,9 @@ volume_db = -8.748
 autoplay = true
 max_distance = 9999999.0
 attenuation = 1e-05
+
+[node name="Player" parent="." unique_id=2187597 instance=ExtResource("8_5rrr5")]
+position = Vector2(-18, -67)
 
 [connection signal="body_entered" from="Void" to="Void" method="_on_body_entered"]
 [connection signal="body_entered" from="Map/Trophy" to="Map/Trophy" method="_on_body_entered"]
